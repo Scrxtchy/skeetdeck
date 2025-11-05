@@ -23,6 +23,7 @@ export interface PaneProps {
 
 const Pane = (props: PaneProps) => {
 	const { pane, sortable } = usePaneContext();
+	let scrollTopColumnRef: HTMLDivElement;
 
 	const account = () => {
 		const uid = pane.uid;
@@ -34,6 +35,10 @@ const Pane = (props: PaneProps) => {
 
 		return 'N/A';
 	};
+
+	const clickHeader = () => {
+		if (scrollTopColumnRef) scrollTopColumnRef.scrollTo(0,0);
+	}
 
 	return (
 		<div
@@ -48,6 +53,7 @@ const Pane = (props: PaneProps) => {
 					`flex h-13 shrink-0 items-center gap-2 border-b border-divider px-4`,
 					sortable.isActiveDraggable && `bg-secondary/30`,
 				])}
+				onClick={clickHeader}
 			>
 				<button
 					{...sortable.dragActivators}
@@ -72,7 +78,9 @@ const Pane = (props: PaneProps) => {
 				<div class="flex min-w-0 shrink-0 gap-1 empty:hidden">{props.actions}</div>
 			</div>
 
-			{props.children}
+			<div ref={scrollTopColumnRef} class="flex-grow overflow-auto">
+				{props.children}
+			</div>
 		</div>
 	);
 };
